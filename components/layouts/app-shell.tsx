@@ -255,11 +255,16 @@ export function AppShell({
                 {t("customer.formCancel")}
               </button>
             </DialogClose>
-            <button
+              <button
               type="button"
               className="inline-flex h-8 items-center justify-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
               onClick={() => {
                 setLogoutOpen(false)
+                // Clear user data from localStorage
+                localStorage.removeItem("access_token")
+                localStorage.removeItem("user")
+                localStorage.removeItem("user_email")
+                localStorage.removeItem("user_token")
                 window.location.href = "/"
               }}
             >
